@@ -17,6 +17,19 @@ h1
     color:red;
 }
 
+button
+{
+    height:100%;
+    width:100%;
+    border-style:none;
+    border:0;
+    padding: 0;
+    font-size:50px;
+    color:white;
+    border-style:none;
+    box-sizing:border-box;
+}
+
 .grid-containers
 {
     display:grid;
@@ -30,20 +43,43 @@ h1
 .grid-items
 {
     display:grid;
-    grid-template-columns: repeat(3,auto);
-    grid-template-rows: repeat(3,auto);
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    grid-template-rows: repeat(3,minmax(0,1fr));
     width:700px;
     height:1000px;
-    grid-gap:1px;
+    /* grid-gap:1px; */
 }
 
 .items
 {
+    position:relative;
     border: solid 1px;
     height:100%;
     width:100%;
     margin:0;
+    cursor:pointer;
 }
+
+.items::before
+{
+    content: "";
+    position:absolute;
+    inset:5px;
+    background-color: transparent;
+    transition: background-color 0.2s ease;
+}
+
+.items:hover::before
+{
+    background-color: lightgray;
+}
+
+.items:disabled
+{
+    background-color: gray;
+    pointer-events: none;
+}
+
 
 
 
