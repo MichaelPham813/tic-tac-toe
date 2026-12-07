@@ -6,8 +6,27 @@ let turnOne = true;
 //Board factory
 function boardObjects(numberOfGrid)
 {
-    const playerScore = 0;
-    return {numberOfGrid,playerScore};
+    return {numberOfGrid};
+}
+
+//Game Logic Factory
+function gameLogicObject()
+{
+    const victoryPatterns = [
+        //Horizontal patterns
+        [0,1,2],
+        [3,4,5],
+        [6,7,8],
+        //Vertical patterns
+        [0,3,6],
+        [1,4,7],
+        [2,5,8],
+        //Diagonal patterns
+        [0,4,8],
+        [2,4,6],
+    ];
+    let hasWin = false;
+    return {victoryPatterns,hasWin};
 }
 
 //Board Initializer
@@ -40,32 +59,53 @@ function initializeBoard()
     theContainer.appendChild(mainContainer);
 }
 
+function checkWinner()
+{
+    let hasWin = gameLogicObject().hasWin;
+    let items = [...document.querySelectorAll('.items')];
+    for(patterns of gameLogicObject().victoryPatterns)
+    {
+        let pos1Value = items[patterns[0]].innerText;
+        let pos2Value = items[patterns[1]].innerText;
+        let pos3Value = items[patterns[2]].innerText;
+
+        if(pos1Value != "" && pos2Value != "" && pos3Value != "" && pos1Value == pos2Value && pos2Value == pos3Value)
+        {
+            console.log(pos1Value);
+            hasWin = true;
+            return;
+        }
+    }
+}
+
 function gameLogic()
 {
     const items = document.querySelectorAll('button');
     for(let i = 0; i < items.length; i++)
     {
-        items[i].addEventListener('click', function(){
-            if(turnOne == true)
-            {
-                items[i].textContent = 'X'
-                items[i].disabled = true;
-                turnOne = false;
-                
-            }
-            else{
-                items[i].textContent = 'O'
-                items[i].disabled = true;
-                turnOne = true;
-                
-            }
-        });
-    }
-
+        if(gameLogicObject().hasWin == false)
+        {
+                items[i].addEventListener('click', function(){
+                if(turnOne == true)
+                {
+                    items[i].textContent = 'X'
+                    items[i].disabled = true;
+                    turnOne = false;
+                        
+                }
+                else{
+                    items[i].textContent = 'O'
+                    items[i].disabled = true;
+                    turnOne = true; 
+                }
+            });
+        }
+    }  
 }
 
 
 
 
 initializeBoard();
+// checkWinner();
 gameLogic();
