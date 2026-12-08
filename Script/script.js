@@ -73,9 +73,11 @@ function checkWinner()
         {
             console.log(pos1Value);
             hasWin = true;
-            return;
+            return hasWin;
         }
+        
     }
+    return hasWin;
 }
 
 function gameLogic()
@@ -83,23 +85,28 @@ function gameLogic()
     const items = document.querySelectorAll('button');
     for(let i = 0; i < items.length; i++)
     {
-        if(gameLogicObject().hasWin == false)
-        {
-                items[i].addEventListener('click', function(){
-                if(turnOne == true)
+
+            items[i].addEventListener('click', function(){
+            if(turnOne == true)
+            {
+                items[i].textContent = 'X'
+                turnOne = false;
+                    
+            }
+            else{
+                items[i].textContent = 'O'
+                turnOne = true; 
+                checkWinner();
+            }
+            items[i].disabled = true;
+            if(checkWinner() === true)
+            {
+                for(let j = 0; j < items.length ; j++)
                 {
-                    items[i].textContent = 'X'
-                    items[i].disabled = true;
-                    turnOne = false;
-                        
+                    items[j].disabled = true;
                 }
-                else{
-                    items[i].textContent = 'O'
-                    items[i].disabled = true;
-                    turnOne = true; 
-                }
-            });
-        }
+            }
+        });
     }  
 }
 
@@ -107,5 +114,4 @@ function gameLogic()
 
 
 initializeBoard();
-// checkWinner();
 gameLogic();
